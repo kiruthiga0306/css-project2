@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Loader</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 100vh;
+            background: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+         .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid grey;
+            border-top: 5px solid blue;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% {transform: rotate(0deg);}
+            100% {transform: rotate(360deg);}
+        }
+        .pulse {
+            width: 40px;
+            height: 40px;
+            background: green;
+            border-radius: 50%;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0% {transform: scale(0.8); opacity: 0.7;}
+            50% {transform: scale(1.2); opacity: 1;}
+            100% {transform: scale(0.8); opacity: 0.7;}
+        }
+        .bars {
+            display: flex;
+            gap: 5px;
+        }
+        .bars div {
+            width: 10px;
+            height: 40px;
+            background: red;
+            animation: grow 1s ease-in-out infinite;
+        }
+        .bars div:nth-child(2){animation-delay: 0.2s;}
+        .bars div:nth-child(3){animation-delay: 0.4s;}
+        @keyframes grow {
+            0%, 100% {transform: scaleY(0.5);}
+            50% {transform: scaleY(1);}
+            }
+    </style>
+</head>
+<body>
+    <div class="spinner"></div>
+    <div class="pulse"></div>
+    <div class="bars">
+    <div></div><div></div><div></div>
+    </div>
+</body>
+</html>
